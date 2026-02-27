@@ -1,0 +1,218 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+@import "shadcn/tailwind.css";
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+  --font-display: var(--font-clash);
+  --color-sidebar-ring: var(--sidebar-ring);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar: var(--sidebar);
+  --color-chart-5: var(--chart-5);
+  --color-chart-4: var(--chart-4);
+  --color-chart-3: var(--chart-3);
+  --color-chart-2: var(--chart-2);
+  --color-chart-1: var(--chart-1);
+  --color-ring: var(--ring);
+  --color-input: var(--input);
+  --color-border: var(--border);
+  --color-destructive: var(--destructive);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-accent: var(--accent);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-muted: var(--muted);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-secondary: var(--secondary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-primary: var(--primary);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-popover: var(--popover);
+  --color-card-foreground: var(--card-foreground);
+  --color-card: var(--card);
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --radius-2xl: calc(var(--radius) + 8px);
+  --radius-3xl: calc(var(--radius) + 12px);
+  --radius-4xl: calc(var(--radius) + 16px);
+}
+
+/* TransitOps Dark Theme - Industrial/Railroad Aesthetic */
+:root {
+  --radius: 0.5rem;
+  
+  /* Dark background with subtle warmth */
+  --background: #0c0c0f;
+  --background-warm: #121215;
+  
+  /* Primary: Warm amber/gold like brass locomotive details */
+  --primary: #d4a54a;
+  --primary-hover: #e8bc6a;
+  --primary-foreground: #0c0c0f;
+  
+  /* Secondary: Steel gray */
+  --secondary: #2a2a32;
+  --secondary-foreground: #e8e8ec;
+  
+  /* Accent: Copper/bronze */
+  --accent: #b87333;
+  --accent-hover: #cd8544;
+  --accent-foreground: #fafafa;
+  
+  /* Muted tones */
+  --muted: #1a1a20;
+  --muted-foreground: #8a8a96;
+  
+  /* Text */
+  --foreground: #f4f4f5;
+  --foreground-muted: #a1a1aa;
+  
+  /* Cards & surfaces */
+  --card: #151518;
+  --card-foreground: #f4f4f5;
+  --popover: #1a1a1f;
+  --popover-foreground: #f4f4f5;
+  
+  /* Borders - subtle steel */
+  --border: #2a2a32;
+  --border-light: #3a3a44;
+  --input: #2a2a32;
+  --ring: #d4a54a;
+  
+  /* Chart colors */
+  --chart-1: #d4a54a;
+  --chart-2: #b87333;
+  --chart-3: #6b7280;
+  --chart-4: #4b5563;
+  --chart-5: #374151;
+  
+  /* Sidebar */
+  --sidebar: #0f0f12;
+  --sidebar-foreground: #f4f4f5;
+  --sidebar-primary: #d4a54a;
+  --sidebar-primary-foreground: #0c0c0f;
+  --sidebar-accent: #2a2a32;
+  --sidebar-accent-foreground: #e8e8ec;
+  --sidebar-border: #2a2a32;
+  --sidebar-ring: #d4a54a;
+  
+  /* Destructive */
+  --destructive: #ef4444;
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  
+  html {
+    scroll-behavior: smooth;
+  }
+  
+  body {
+    @apply bg-background text-foreground antialiased;
+    font-feature-settings: "rlig" 1, "calt" 1;
+  }
+  
+  /* Custom scrollbar */
+  ::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+  }
+  
+  ::-webkit-scrollbar-track {
+    background: var(--muted);
+  }
+  
+  ::-webkit-scrollbar-thumb {
+    background: var(--border-light);
+    border-radius: 4px;
+  }
+  
+  ::-webkit-scrollbar-thumb:hover {
+    background: var(--muted-foreground);
+  }
+}
+
+/* Background pattern - subtle grid like track diagrams */
+.bg-grid-pattern {
+  background-image: 
+    linear-gradient(rgba(212, 165, 74, 0.03) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(212, 165, 74, 0.03) 1px, transparent 1px);
+  background-size: 40px 40px;
+}
+
+/* Grain texture overlay */
+.grain-overlay::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)'/%3E%3C/svg%3E");
+  opacity: 0.03;
+  pointer-events: none;
+  z-index: 9999;
+}
+
+/* Gradient mesh background */
+.hero-gradient {
+  background: 
+    radial-gradient(ellipse 80% 50% at 50% -20%, rgba(212, 165, 74, 0.15), transparent),
+    radial-gradient(ellipse 60% 40% at 80% 60%, rgba(184, 115, 51, 0.1), transparent),
+    linear-gradient(180deg, var(--background) 0%, var(--background-warm) 100%);
+}
+
+/* Text gradient for headings */
+.text-gradient {
+  background: linear-gradient(135deg, #d4a54a 0%, #e8bc6a 50%, #f5d98a 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* Glow effects */
+.glow-amber {
+  box-shadow: 0 0 40px rgba(212, 165, 74, 0.15);
+}
+
+.glow-amber-sm {
+  box-shadow: 0 0 20px rgba(212, 165, 74, 0.1);
+}
+
+/* Animation utilities */
+@keyframes float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-10px); }
+}
+
+@keyframes pulse-glow {
+  0%, 100% { box-shadow: 0 0 20px rgba(212, 165, 74, 0.1); }
+  50% { box-shadow: 0 0 40px rgba(212, 165, 74, 0.2); }
+}
+
+.animate-float {
+  animation: float 6s ease-in-out infinite;
+}
+
+.animate-pulse-glow {
+  animation: pulse-glow 3s ease-in-out infinite;
+}
+
+/* Hide scrollbar for carousel-like elements */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
